@@ -205,6 +205,8 @@ h2 .serif{color:var(--accent);font-weight:400}
 .row .side:empty{display:none}
 .pill-live{display:inline-flex;align-items:center;gap:8px;font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:8px 11px;border:1px solid var(--line2);border-radius:999px}
 .pill-live::before{content:"";width:7px;height:7px;border-radius:50%;background:#F5A524;animation:pulse 2s infinite}
+.pill-live.done::before{background:#3FB950;animation:none}
+.live-dot{width:7px;height:7px;border-radius:50%;background:currentColor;animation:pulse 2s infinite}
 .thumb{margin-top:16px;border-radius:12px;overflow:hidden;border:1px solid var(--line2)}
 .thumb img{width:100%;height:auto}
 @media (max-width:760px){.list{grid-template-columns:1fr}.row{padding:24px 20px}}
@@ -363,10 +365,32 @@ var c=document.getElementById('loaderCanvas'),x=c.getContext&&c.getContext('2d')
     <section class="section" id="work" aria-labelledby="work-title">
       <div class="section-head reveal">
         <div><p class="eyebrow">Selected work</p><h2 id="work-title">Featured <span class="serif">projects</span></h2></div>
-        <p>A solo full-stack build and two hackathon projects, one of which won first place.</p>
+        <p>A mobile app in beta, a solo full-stack build, and two hackathon projects, one of which won first place.</p>
       </div>
 
       <div class="work">
+        <article class="project reveal">
+          <div class="shot">
+            <div class="window"><div class="window-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+              <img src="assets/hoblit.webp" width="1400" height="811" loading="lazy" decoding="async" alt="Hoblit website: Keep your Hob lit, with a phone showing a Read 20 pages habit marked done and a Hob sidekick character" style="object-position:center 40%">
+            </div>
+          </div>
+          <div class="body">
+            <div class="p-top"><span class="p-index">01</span><span class="badge"><span class="live-dot" aria-hidden="true"></span>In beta · Store launch soon</span></div>
+            <h3>Hoblit<small>A habit tracker where a friend sees it when you skip</small></h3>
+            <dl class="facts">
+              <div><dt>Problem</dt><dd>Most habit trackers give you a checkbox and take your word for it, so streaks are easy to fake and easy to drop.</dd></div>
+              <div><dt>Built</dt><dd>A <strong>React Native</strong> and <strong>Expo</strong> app in <strong>TypeScript</strong>. You prove each check-in with a photo, a friend you pick as your "duo" sees when you skip, leaderboards are friends only, and nine collectible Hob sidekicks stay lit while your streak lives.</dd></div>
+              <div><dt>Backend</dt><dd><strong>Supabase</strong>: a Postgres schema built across 23 migrations, photo storage, and edge functions for push notifications and account deletion.</dd></div>
+              <div><dt>Status</dt><dd>Beta testers are on <strong>TestFlight and Google Play</strong>. I'm working on publishing to the App Store and Google Play.</dd></div>
+            </dl>
+            <ul class="tags" aria-label="Tech stack"><li>TypeScript</li><li>React Native</li><li>Expo</li><li>Supabase</li><li>PostgreSQL</li></ul>
+            <div class="p-links">
+              <a class="plink" href="https://hoblit-site.hoblitapp.workers.dev/" target="_blank" rel="noopener">Visit the site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+            </div>
+          </div>
+        </article>
+
         <article class="project reveal">
           <div class="shot">
             <div class="window"><div class="window-bar" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -374,7 +398,7 @@ var c=document.getElementById('loaderCanvas'),x=c.getContext&&c.getContext('2d')
             </div>
           </div>
           <div class="body">
-            <div class="p-top"><span class="p-index">01</span><span class="badge plain">Solo build · Deployed</span></div>
+            <div class="p-top"><span class="p-index">02</span><span class="badge plain">Solo build · Deployed</span></div>
             <h3>Ledger<small>A personal finance tracker for Canadian bank statements</small></h3>
             <dl class="facts">
               <div><dt>Problem</dt><dd>Canadian bank CSV exports are messy and slow to review by hand.</dd></div>
@@ -395,7 +419,7 @@ var c=document.getElementById('loaderCanvas'),x=c.getContext&&c.getContext('2d')
             </div>
           </div>
           <div class="body">
-            <div class="p-top"><span class="p-index">02</span><span class="badge"><svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg> 1st of 81 teams · WolfHacks 2025</span></div>
+            <div class="p-top"><span class="p-index">03</span><span class="badge"><svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg> 1st of 81 teams · WolfHacks 2025</span></div>
             <h3>WaitLess<small>Multilingual health triage for underserved communities</small></h3>
             <dl class="facts">
               <div><dt>Problem</dt><dd>People in Brampton face long waits and language barriers when trying to get basic triage.</dd></div>
@@ -414,7 +438,7 @@ var c=document.getElementById('loaderCanvas'),x=c.getContext&&c.getContext('2d')
             </div>
           </div>
           <div class="body">
-            <div class="p-top"><span class="p-index">03</span><span class="badge plain">Hack the North 2025 · 12 hours</span></div>
+            <div class="p-top"><span class="p-index">04</span><span class="badge plain">Hack the North 2025 · 12 hours</span></div>
             <h3>IntelliSage<small>A Chrome extension that explains any text you highlight</small></h3>
             <dl class="facts">
               <div><dt>Problem</dt><dd>Dense pages slow research down and break your focus.</dd></div>
@@ -438,18 +462,13 @@ var c=document.getElementById('loaderCanvas'),x=c.getContext&&c.getContext('2d')
       </div>
       <div class="list">
         <div class="row reveal">
-          <div><h3>CCCARE Tracker</h3><p class="meta">ECE 198 · Fall 2026 · Team of 4</p></div>
+          <div><h3>CCCARE Exercise Tracker</h3><p class="meta">ECE 198 · Fall 2026 · Team of 4</p></div>
           <div>
-            <p>Lets older adults do prescribed exercises at home with someone effectively checking in. <strong>My part:</strong> webcam tracking of joint angles with MediaPipe, a Web Serial link to a worn Arduino accelerometer with fall alerts, a shared rep counter, and a privacy check that keeps all video on the device.</p>
-            <ul class="tags" aria-label="Tech stack"><li>MediaPipe</li><li>Arduino</li><li>Web Serial</li><li>JavaScript</li></ul>
+            <p>A privacy-first web app that helps older adults, and people recovering from stroke or cancer treatment, do prescribed exercises safely at home. The webcam counts reps and compares them to the prescribed dose, and a wearable Arduino accelerometer adds fall detection. <strong>No video is ever saved or sent, only numbers.</strong></p>
+            <p style="margin-top:10px"><strong>My part:</strong> MediaPipe webcam tracking of joint angles, the React app and its rep counter, and the Web Serial link to the Arduino with fall alerts.</p>
+            <ul class="tags" aria-label="Tech stack"><li>React</li><li>Vite</li><li>MediaPipe</li><li>Web Serial</li><li>Arduino</li><li>C++</li></ul>
           </div>
-          <div class="side"><span class="pill-live">In progress</span></div>
-        </div>
-        <div class="row reveal">
-          <div><h3>Hoblit</h3><p class="meta">Mobile app · Solo</p></div>
-          <div><p>A habit tracking app that helps people actually stick to the goals they set for themselves.</p>
-            <ul class="tags" aria-label="Tech stack"><li>React Native</li><li>Expo</li><li>Supabase</li></ul></div>
-          <div class="side"><span class="pill-live">In progress</span></div>
+          <div class="side"><span class="pill-live done">Completed</span></div>
         </div>
         <div class="row reveal">
           <div><h3>Brampton City App</h3><p class="meta">Android · Community</p></div>
@@ -512,9 +531,9 @@ var c=document.getElementById('loaderCanvas'),x=c.getContext&&c.getContext('2d')
           <p class="eyebrow">Skills</p>
           <h2>What I work <span class="serif">with</span></h2>
           <dl class="skills">
-            <div><dt>Languages</dt><dd><span>Java</span><span>Python</span><span>JavaScript</span><span>C++</span><span>SQL</span><span>HTML/CSS</span></dd></div>
+            <div><dt>Languages</dt><dd><span>Java</span><span>Python</span><span>JavaScript</span><span>TypeScript</span><span>C++</span><span>SQL</span><span>HTML/CSS</span></dd></div>
             <div><dt>Frameworks</dt><dd><span>Spring Boot</span><span>React</span><span>React Native</span><span>Expo</span><span>Flask</span><span>Android SDK</span></dd></div>
-            <div><dt>Tools</dt><dd><span>Git</span><span>Docker</span><span>PostgreSQL</span><span>Supabase</span><span>Render</span><span>Chart.js</span><span>MediaPipe</span><span>Gemini API</span></dd></div>
+            <div><dt>Tools</dt><dd><span>Git</span><span>Docker</span><span>PostgreSQL</span><span>Supabase</span><span>Render</span><span>Chart.js</span><span>MediaPipe</span><span>Arduino</span><span>Gemini API</span></dd></div>
             <div><dt>Concepts</dt><dd><span>REST APIs</span><span>OOP</span><span>Data structures &amp; algorithms</span><span>MVC</span><span>AES encryption</span><span>Regex</span></dd></div>
           </dl>
         </div>
@@ -552,8 +571,8 @@ var c=document.getElementById('loaderCanvas'),x=c.getContext&&c.getContext('2d')
           <h3>Now · Fall 2026</h3>
           <ul>
             <li><span>Studying</span>1A Computer Engineering at Waterloo</li>
-            <li><span>Building</span>CCCARE Tracker for ECE 198, with a team of 4</li>
-            <li><span>Side project</span>Hoblit, a habit tracker in React Native</li>
+            <li><span>Shipping</span>Hoblit, getting it onto the App Store and Google Play</li>
+            <li><span>Just finished</span>CCCARE Exercise Tracker for ECE 198, with a team of 4</li>
             <li><span>Looking for</span>A software co-op, May to Aug 2027</li>
           </ul>
         </aside>
