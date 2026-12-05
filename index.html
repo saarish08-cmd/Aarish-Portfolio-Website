@@ -80,6 +80,10 @@ a{color:inherit;text-decoration:none}
 .nav a.link:hover{color:var(--text)}
 .head-right{display:flex;align-items:center;gap:10px}
 .pill{display:inline-flex;align-items:center;gap:6px;background:var(--text);color:var(--bg);font-weight:700;font-size:13px;padding:9px 16px;border-radius:999px;white-space:nowrap;border:1px solid var(--text);transition:background .2s,border-color .2s,color .2s}
+.pill[hidden]{display:none}
+.btn[hidden]{display:none}
+.pill.alt{background:transparent;color:var(--text);border-color:var(--line2)}
+@media (max-width:520px){.pill.alt{display:none}}
 .pill:hover{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .theme-toggle{color:var(--muted);background:transparent;border:1px solid var(--line2);border-radius:999px;height:40px;min-width:52px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:color .2s,border-color .2s,transform .2s}
 .theme-toggle:hover{color:var(--text);border-color:var(--accent);transform:translateY(-1px)}
@@ -315,7 +319,8 @@ var c=document.getElementById('loaderCanvas'),x=c.getContext&&c.getContext('2d')
       <a class="link" href="#contact">Contact</a>
     </nav>
     <div class="head-right">
-      <a class="pill" href="mailto:saarish08@gmail.com">Email me</a>
+      <a class="pill" href="/resume.pdf" target="_blank" rel="noopener" data-resume hidden>Resume <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      <a class="pill" href="mailto:saarish08@gmail.com" data-email-pill>Email me</a>
       <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Switch between light and dark theme" title="Switch theme"><svg class="theme-ic" width="30" height="22" viewBox="0 0 30 22" aria-hidden="true" focusable="false"><defs><clipPath id="ticlip"><rect x="2" y="2" width="26" height="18" rx="4"/></clipPath></defs><g clip-path="url(#ticlip)"><rect class="half-d" x="2" y="2" width="13" height="18"/><rect class="half-l" x="15" y="2" width="13" height="18"/></g><g class="p-on-l" stroke="#141310" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><polyline points="18.5,8 21.5,10.8 18.5,13.6"/><line x1="22.5" y1="13.6" x2="26" y2="13.6"/><circle cx="25.8" cy="5.6" r="1.7" fill="#FF4D1F" stroke="none"/></g><g class="p-on-d" stroke="#EDE8DC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><polyline points="4.5,8 7.5,10.8 4.5,13.6"/><line x1="8.5" y1="13.6" x2="12" y2="13.6"/><circle cx="11.8" cy="5.6" r="1.7" fill="#FF4D1F" stroke="none"/></g><rect class="frame" x="2" y="2" width="26" height="18" rx="4"/></svg></button>
     </div>
   </div>
@@ -337,6 +342,7 @@ var c=document.getElementById('loaderCanvas'),x=c.getContext&&c.getContext('2d')
             <p class="avail"><span class="dot" aria-hidden="true"></span>Seeking a Spring 2027 software engineering co-op, May to Aug</p>
             <div class="actions">
               <a class="btn primary" href="#work">View projects</a>
+              <a class="btn" href="/resume.pdf" target="_blank" rel="noopener" data-resume hidden>Resume <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
               <a class="btn" href="https://github.com/saarish08-cmd" target="_blank" rel="noopener">GitHub <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
               <a class="btn" href="https://www.linkedin.com/in/aarish-sharma08/" target="_blank" rel="noopener">LinkedIn <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
             </div>
@@ -350,7 +356,7 @@ var c=document.getElementById('loaderCanvas'),x=c.getContext&&c.getContext('2d')
 
       <div class="card stats reveal" role="list" aria-label="Highlights">
         <div class="stat" role="listitem"><b>1st <em>/81</em></b><span>teams at WolfHacks 2025</span></div>
-        <div class="stat" role="listitem"><b>2<i>×</i></b><span>first-place finishes in coding competitions</span></div>
+        <div class="stat" role="listitem"><b><i>#</i>1</b><span>on the Roboflow Project Butterfly leaderboard</span></div>
         <div class="stat" role="listitem"><b><i>$</i>5.5k</b><span>in Waterloo entrance scholarships</span></div>
         <div class="stat" role="listitem"><b>10<i>×</i></b><span>growth of a Google program I led, 100 to 1,000 students</span></div>
       </div>
@@ -376,13 +382,13 @@ var c=document.getElementById('loaderCanvas'),x=c.getContext&&c.getContext('2d')
             </div>
           </div>
           <div class="body">
-            <div class="p-top"><span class="p-index">01</span><span class="badge"><span class="live-dot" aria-hidden="true"></span>In beta · Store launch soon</span></div>
+            <div class="p-top"><span class="p-index">01</span><span class="badge"><span class="live-dot" aria-hidden="true"></span>Solo · Beta prep</span></div>
             <h3>Hoblit<small>A habit tracker where a friend sees it when you skip</small></h3>
             <dl class="facts">
               <div><dt>Problem</dt><dd>Most habit trackers give you a checkbox and take your word for it, so streaks are easy to fake and easy to drop.</dd></div>
-              <div><dt>Built</dt><dd>A <strong>React Native</strong> and <strong>Expo</strong> app in <strong>TypeScript</strong>. You prove each check-in with a photo, a friend you pick as your "duo" sees when you skip, leaderboards are friends only, and nine collectible Hob sidekicks stay lit while your streak lives.</dd></div>
-              <div><dt>Backend</dt><dd><strong>Supabase</strong>: a Postgres schema built across 23 migrations, photo storage, and edge functions for push notifications and account deletion.</dd></div>
-              <div><dt>Status</dt><dd>Beta testers are on <strong>TestFlight and Google Play</strong>. I'm working on publishing to the App Store and Google Play.</dd></div>
+              <div><dt>Built</dt><dd>A <strong>React Native</strong> and <strong>Expo</strong> app in <strong>TypeScript</strong>. You prove each habit with a photo, keep a streak lit, and see friends' check-ins in a feed, with shared or just-for-me goals. Onboarding has a Hob companion picker, and a storyline feed fills the empty feed until friends join.</dd></div>
+              <div><dt>Backend</dt><dd><strong>Supabase</strong>: email auth, <strong>PostgreSQL with row-level security</strong>, storage for proof photos, and Edge Functions for notifications.</dd></div>
+              <div><dt>Status</dt><dd>Preparing the beta, tested on Android through <strong>EAS preview builds</strong>. Next step is the App Store and Google Play.</dd></div>
             </dl>
             <ul class="tags" aria-label="Tech stack"><li>TypeScript</li><li>React Native</li><li>Expo</li><li>Supabase</li><li>PostgreSQL</li></ul>
             <div class="p-links">
@@ -402,7 +408,7 @@ var c=document.getElementById('loaderCanvas'),x=c.getContext&&c.getContext('2d')
             <h3>Ledger<small>A personal finance tracker for Canadian bank statements</small></h3>
             <dl class="facts">
               <div><dt>Problem</dt><dd>Canadian bank CSV exports are messy and slow to review by hand.</dd></div>
-              <div><dt>Built</dt><dd>A <strong>Spring Boot REST API</strong> and a <strong>PostgreSQL</strong> schema, both designed from scratch. A hand-written <strong>regex rule engine</strong> categorizes transactions, and stored data is protected with <strong>AES-256</strong> encryption. Deployed with Docker on Render.</dd></div>
+              <div><dt>Built</dt><dd>A <strong>Spring Boot REST API</strong> and a <strong>PostgreSQL</strong> schema, both designed from scratch. A hand-written <strong>regex rule engine</strong> categorizes transactions, so "TST* TIM HORTONS" becomes Food. Sensitive fields are encrypted with <strong>AES-256</strong> (javax.crypto). Deployed with Docker on Render, backed by a Neon PostgreSQL database.</dd></div>
               <div><dt>Result</dt><dd>Parses and categorizes exports from <strong>TD, RBC, and Scotiabank</strong>.</dd></div>
             </dl>
             <ul class="tags" aria-label="Tech stack"><li>Java</li><li>Spring Boot</li><li>PostgreSQL</li><li>Docker</li><li>REST</li></ul>
@@ -462,10 +468,10 @@ var c=document.getElementById('loaderCanvas'),x=c.getContext&&c.getContext('2d')
       </div>
       <div class="list">
         <div class="row reveal">
-          <div><h3>CCCARE Exercise Tracker</h3><p class="meta">ECE 198 · Fall 2026 · Team of 4</p></div>
+          <div><h3>CCCARE Exercise Tracker</h3><p class="meta">ECE 198 · Fall 2026 · Team lead, team of 4</p></div>
           <div>
             <p>A privacy-first web app that helps older adults, and people recovering from stroke or cancer treatment, do prescribed exercises safely at home. The webcam counts reps and compares them to the prescribed dose, and a wearable Arduino accelerometer adds fall detection. <strong>No video is ever saved or sent, only numbers.</strong></p>
-            <p style="margin-top:10px"><strong>My part:</strong> MediaPipe webcam tracking of joint angles, the React app and its rep counter, and the Web Serial link to the Arduino with fall alerts.</p>
+            <p style="margin-top:10px"><strong>My part:</strong> I led the team, assigning work, supporting teammates and keeping in touch with professors and TAs. I built the MediaPipe tracking that calculates joint angles to check form, with a two-threshold rep counter that prevents double counts and bicep curls that only count when both arms move. I also built the app's fall alert ("Are you okay?") that reads the Arduino fall detector. We presented at the <strong>ECE 198 symposium</strong> on Nov 23, 2026.</p>
             <ul class="tags" aria-label="Tech stack"><li>React</li><li>Vite</li><li>MediaPipe</li><li>Web Serial</li><li>Arduino</li><li>C++</li></ul>
           </div>
           <div class="side"><span class="pill-live done">Completed</span></div>
@@ -502,9 +508,14 @@ var c=document.getElementById('loaderCanvas'),x=c.getContext&&c.getContext('2d')
 
     <section class="section" id="experience" aria-labelledby="xp-title">
       <div class="section-head reveal">
-        <div><p class="eyebrow">Experience</p><h2 id="xp-title">Where I have <span class="serif">worked</span></h2></div>
+        <div><p class="eyebrow">Experience</p><h2 id="xp-title">Experience and <span class="serif">leadership</span></h2></div>
       </div>
       <div class="card timeline reveal">
+        <div class="xp">
+          <time>Nov 2026 – Present</time>
+          <div><h3>Independent Contractor, Data Evaluation <span>Roboflow Nebula · Remote</span></h3>
+          <p>I create video question-answer tasks that test whether AI models actually understand video, not just single frames: tracking changes over time, counterfactual reasoning, and details models miss. I work on Projects Butterfly and Crab, with <strong>13 tasks accepted</strong>, and I'm <strong>ranked #1</strong> for accepted tasks on the Project Butterfly leaderboard as of Nov 2026.</p></div>
+        </div>
         <div class="xp">
           <time>Jan 2025 – Jun 2026</time>
           <div><h3>Student Ambassador <span>Grow with Google, Peel District School Board</span></h3>
@@ -547,6 +558,7 @@ var c=document.getElementById('loaderCanvas'),x=c.getContext&&c.getContext('2d')
             <li><div><b>President's Scholarship of Distinction</b><small>University of Waterloo</small></div><span class="k">$2,000</span></li>
             <li><div><b>Merit Bursary Award</b><small>2026</small></div><span class="k">2026</span></li>
             <li><div><b>Distinction, Waterloo Mathematics Contest</b><small>University of Waterloo</small></div><span class="k">Math</span></li>
+            <li><div><b>Graduated with a 95%+ average</b><small>Brampton Centennial Secondary School</small></div><span class="k">OSSD</span></li>
             <li><div><b>Google Data Analytics Professional Certificate</b><small>Google</small></div><span class="k">Cert</span></li>
             <li><div><b>Python Essentials 1</b><small>Cisco Networking Academy</small></div><span class="k">Cert</span></li>
           </ul>
@@ -570,8 +582,9 @@ var c=document.getElementById('loaderCanvas'),x=c.getContext&&c.getContext('2d')
         <aside class="card now reveal" aria-label="What I'm doing now">
           <h3>Now · Fall 2026</h3>
           <ul>
-            <li><span>Studying</span>1A Computer Engineering at Waterloo</li>
-            <li><span>Shipping</span>Hoblit, getting it onto the App Store and Google Play</li>
+            <li><span>Studying</span>1A Computer Engineering at Waterloo: ECE 150, ECE 198, MATH 115, MATH 117</li>
+            <li><span>Working</span>AI data evaluation for Roboflow, ranked #1 on Project Butterfly</li>
+            <li><span>Shipping</span>Hoblit, preparing its beta and store launch</li>
             <li><span>Just finished</span>CCCARE Exercise Tracker for ECE 198, with a team of 4</li>
             <li><span>Looking for</span>A software co-op, May to Aug 2027</li>
           </ul>
@@ -592,6 +605,7 @@ var c=document.getElementById('loaderCanvas'),x=c.getContext&&c.getContext('2d')
         <button class="copy" type="button" data-copy="saarish08@gmail.com" hidden>Copy</button>
       </div>
       <div class="socials">
+        <a class="btn primary" href="/resume.pdf" target="_blank" rel="noopener" data-resume hidden>View resume <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
         <a class="btn" href="https://www.linkedin.com/in/aarish-sharma08/" target="_blank" rel="noopener">LinkedIn <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
         <a class="btn" href="https://github.com/saarish08-cmd" target="_blank" rel="noopener">GitHub <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
       </div>
@@ -623,6 +637,8 @@ var c=document.getElementById('loaderCanvas'),x=c.getContext&&c.getContext('2d')
     var io=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -6% 0px',threshold:0.06});
     els.forEach(function(el){io.observe(el);});
   } else { els.forEach(function(el){el.classList.add('in');}); }
+
+  if(location.protocol.indexOf('http')===0&&window.fetch){fetch('/resume.pdf',{method:'HEAD'}).then(function(r){var t=r.headers.get('content-type')||'';if(r.ok&&t.indexOf('pdf')>-1){document.querySelectorAll('[data-resume]').forEach(function(a){a.hidden=false;});var e=document.querySelector('[data-email-pill]');if(e)e.classList.add('alt');}}).catch(function(){});}
 
   var cbtn=document.querySelector('.copy');
   if(cbtn&&navigator.clipboard){cbtn.hidden=false;cbtn.addEventListener('click',function(){navigator.clipboard.writeText(cbtn.getAttribute('data-copy')).then(function(){cbtn.textContent='Copied';setTimeout(function(){cbtn.textContent='Copy';},1600);});});}
